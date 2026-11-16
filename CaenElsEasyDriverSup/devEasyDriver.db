@@ -237,7 +237,7 @@ record(ai, "$(P)$(R)MaxCurrentRBV")
 {
     field(DESC, "Maximum current setpoint readback")
     field(DTYP, "asynFloat64")
-    field(INP,  "@asyn($(PORT) 61 0)")
+    field(INP,  "@asyn($(PORT) 60 0)")
     field(EGU,  "A")
     field(PREC, "3")
     field(PINI, "YES")
