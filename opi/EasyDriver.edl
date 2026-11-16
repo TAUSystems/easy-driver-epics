@@ -266,7 +266,7 @@ y 270
 w 80
 h 17
 controlPv "$(P)$(R)SlewRateRBV"
-font "helvetica-medium-r-14.0"
+font "helvetica-medium-r-11.0"
 fgColor index 14
 fgAlarm
 bgColor index 19
@@ -433,7 +433,7 @@ release 0
 x 175
 y 182
 w 107
-h 69
+h 113
 
 beginGroup
 
@@ -469,6 +469,76 @@ lineWidth 0
 visPv "$(P)$(R)SupplyOn"
 visMin "1"
 visMax "2"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 0
+x 175
+y 254
+w 24
+h 20
+font "helvetica-medium-r-12.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Max"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDspClass
+beginObjectProperties
+major 4
+minor 5
+release 0
+x 201
+y 254
+w 81
+h 20
+controlPv "$(P)$(R)MaxCurrent"
+font "helvetica-medium-r-12.0"
+fgColor index 14
+bgColor index 31
+editable
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+showUnits
+useAlarmBorder
+newPos
+objType "controls"
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 5
+release 0
+x 201
+y 278
+w 81
+h 17
+controlPv "$(P)$(R)MaxCurrentRBV"
+font "helvetica-medium-r-11.0"
+fgColor index 14
+fgAlarm
+bgColor index 19
+useDisplayBg
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+showUnits
+useAlarmBorder
+newPos
+objType "monitors"
 endObjectProperties
 
 # (Message Button)
