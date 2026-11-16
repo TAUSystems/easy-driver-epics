@@ -240,6 +240,7 @@ record(ai, "$(P)$(R)MaxCurrentRBV")
     field(INP,  "@asyn($(PORT) 61 0)")
     field(EGU,  "A")
     field(PREC, "3")
+    field(PINI, "YES")
 }
 
 # =================================================
