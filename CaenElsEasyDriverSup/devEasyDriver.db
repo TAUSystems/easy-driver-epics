@@ -69,16 +69,6 @@ record(ao, "$(P)$(R)SlewRate")
     field(FLNK, "$(P)$(R)SlewRateRBV")
 }
 
-record(ao, "$(P)$(R)MaxCurrent")
-{
-    field(DESC, "Maximum settable current setpoint")
-    field(DTYP, "asynFloat64")
-    field(OUT,  "@asyn($(PORT) 61 0)")
-    field(EGU,  "A")
-    field(PREC, "3")
-    field(FLNK, "$(P)$(R)MaxCurrentRBV")
-}
-
 record(ao, "$(P)$(R)Setpoint")
 {
     field(DESC, "Current setpoint")
