@@ -450,7 +450,7 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         return cmd(pasynUser, ppvt, (1 << EASY_DRIVER_WR_STAT_RESET), 0.0);
 
     case A_WRITE_SLEW_MODE:
-        ppvt->slewMode = value ? EASY_DRIVER_WR_STAT_SLEWRATE : 0;
+        ppvt->slewMode = value ? (1 << EASY_DRIVER_WR_STAT_SLEWRATE) : 0;
         break;
 
     default:
