@@ -58,6 +58,17 @@ record(bo, "$(P)$(R)SlewControl")
     field(ONAM, "Rate Limit")
     field(FLNK, "$(P)$(R)SlewControlRBV")
 }
+
+record(ao, "$(P)$(R)SlewRate")
+{
+    field(DESC, "Slew rate")
+    field(DTYP, "asynFloat64")
+    field(OUT,  "@asyn($(PORT) 52 0)")
+    field(EGU, "A/s")
+    field(PREC, "3")
+    field(FLNK, "$(P)$(R)SlewRateRBV")
+}
+
 record(ao, "$(P)$(R)Setpoint")
 {
     field(DESC, "Current setpoint")
@@ -215,6 +226,26 @@ record(bi, "$(P)$(R)SlewControlRBV")
     field(ONAM, "Rate Limit")
 }
 
+record(ai, "$(P)$(R)SlewRateRBV")
+{
+    field(DESC, "Slew rate readback")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 51 0)")
+    field(EGU, "A/s")
+    field(PREC, "3")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P)$(R)MaxCurrentRBV")
+{
+    field(DESC, "Maximum current setpoint readback")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 60 0)")
+    field(EGU,  "A")
+    field(PREC, "3")
+    field(PINI, "YES")
+}
+
 # =================================================
 # Controller gains
 # =================================================
@@ -240,4 +271,3 @@ record(ao, "$(P)$(R)ControllerKd")
     field(OUT,  "@asyn($(PORT) 15 0)")
     field(PREC, "5")
 }
-
