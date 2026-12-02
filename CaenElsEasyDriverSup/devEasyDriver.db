@@ -190,7 +190,7 @@ record(ai, "$(P)$(R)CurrentRBV")
     field(SCAN, "I/O Intr")
     field(EGU,  "A")
     field(PREC, "5")
-    field(LOPR, "0")
+    field(LOPR, "-$(RANGE)")
     field(HOPR, "$(RANGE)")
 }
 
