@@ -30,6 +30,7 @@
 #define EASY_DRIVER_WR_STAT_IGNORE       7      // 1=ignore status/current setting, trigger readback response
 
 /* EEPROM value indices */
+#define EASY_DRIVER_EEPROM_MAX_CURRENT_IDX  4
 #define EASY_DRIVER_EEPROM_KP_IDX  13
 #define EASY_DRIVER_EEPROM_KI_IDX  14
 #define EASY_DRIVER_EEPROM_KD_IDX  15

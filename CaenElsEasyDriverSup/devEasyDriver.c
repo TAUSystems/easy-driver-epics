@@ -53,9 +53,6 @@
  */
 #define FLAG_DO_TIMING_TESTS            0x1
 
-/* EEPROM memory mapping */
-#define EEPROM_MAX_CURRENT          4
-
 /*
  * asynFloat64 subaddresses
  */
@@ -73,7 +70,6 @@
 #define A_WRITE_SLEW_RATE           52
 /* maximum settable current setpoint */
 #define A_READ_MAX_CURRENT          60
-#define A_WRITE_MAX_CURRENT         61
 
 /*
  * asynInt32 subaddresses
@@ -531,12 +527,6 @@ float64Write(void *pvt, asynUser *pasynUser, epicsFloat64 value)
             return status;
         break;
 
-    case A_WRITE_MAX_CURRENT:
-        status = xferf(pasynUser, ppvt, "MWG:%d:%.4e\r", EEPROM_MAX_CURRENT, value);
-        if (status != asynSuccess)
-            return status;
-        break;
-
     case A_SETPOINT_CURRENT:
         ppvt->setpointUpdateCount++;
         status = cmd(pasynUser, ppvt, (1 << EASY_DRIVER_WR_STAT_ONOFF) |
@@ -584,7 +574,7 @@ float64Read(void *pvt, asynUser *pasynUser, epicsFloat64 *value)
         return read64f(pasynUser, ppvt, value, "MRSR\r");
 
     case A_READ_MAX_CURRENT:
-        return read64f(pasynUser, ppvt, value, "MRG:%d\r", EEPROM_MAX_CURRENT);
+        return read64f(pasynUser, ppvt, value, "MRG:%d\r", EASY_DRIVER_EEPROM_MAX_CURRENT_IDX);
 
     case A_SETPOINT_CURRENT:
         status = cmd(pasynUser, ppvt, 1 << EASY_DRIVER_WR_STAT_IGNORE, 0);
