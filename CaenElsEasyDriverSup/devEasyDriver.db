@@ -190,9 +190,22 @@ record(ai, "$(P)$(R)CurrentRBV")
     field(SCAN, "I/O Intr")
     field(EGU,  "A")
     field(PREC, "5")
-    field(LOPR, "0")
+    field(LOPR, "-$(RANGE)")
     field(HOPR, "$(RANGE)")
 }
+
+record(ai, "$(P)$(R)SetpointRBV")
+{
+    field(DESC, "Current setpoint readback")
+    field(DTYP, "asynFloat64")
+    field(INP,  "@asyn($(PORT) 0 0)")
+    field(SCAN, "I/O Intr")
+    field(EGU,  "A")
+    field(PREC, "5")
+    field(LOPR, "-$(RANGE)")
+    field(HOPR, "$(RANGE)")
+}
+
 record(bi, "$(P)$(R)SlewControlRBV")
 {
     field(DESC, "Slew rate control readback")
